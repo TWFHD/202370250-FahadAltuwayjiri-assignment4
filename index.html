@@ -1,45 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Fahad Altuwayjiri, a Computer Science student at KFUPM: projects, GitHub repositories, and contact form.">
+  <meta name="description" content="Portfolio of Fahad Altuwayjiri, a Computer Science student at KFUPM: projects, GitHub repositories, and contact form." data-i18n-content="meta.description">
   <meta name="theme-color" content="#2f5da8">
   <title>Fahad's Portfolio</title>
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://api.github.com" crossorigin>
+  <link rel="alternate" hreflang="en" href="?lang=en">
+  <link rel="alternate" hreflang="ar" href="?lang=ar">
   <link rel="stylesheet" href="css/styles.css">
 
-  <!-- Runs before the page is drawn: applies the saved theme (no white flash)
-       and adds the "js" class used by the fade-in animation. -->
+  <!-- Runs before the page is drawn, so there is no flash of the wrong look:
+       1. applies the saved theme (or the system dark mode setting)
+       2. picks the language: ?lang= in the link, then the saved choice,
+          then the browser language, and sets lang + dir (RTL for Arabic)
+       3. adds the "js" class used by the fade-in animation -->
   <script>
     (function () {
       var root = document.documentElement;
       root.classList.add("js");
+      var saved = {};
       try {
-        var saved = localStorage.getItem("theme");
-        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        if (saved === "dark" || (!saved && prefersDark)) {
-          root.setAttribute("data-theme", "dark");
-        }
+        saved.theme = localStorage.getItem("theme");
+        saved.lang = localStorage.getItem("language");
       } catch (error) {
-        // storage blocked: keep the light theme
+        // storage blocked: use the defaults below
       }
+
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved.theme === "dark" || (!saved.theme && prefersDark)) {
+        root.setAttribute("data-theme", "dark");
+      }
+
+      var fromLink = new URLSearchParams(window.location.search).get("lang");
+      var browserLang = (navigator.language || "en").slice(0, 2);
+      var lang = fromLink || saved.lang || browserLang;
+      if (lang !== "ar") {
+        lang = "en";
+      }
+      root.lang = lang;
+      root.dir = lang === "ar" ? "rtl" : "ltr";
     })();
   </script>
   <script src="js/script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#about" data-i18n="nav.skip">Skip to content</a>
+
   <header>
-    <nav class="container" aria-label="Main">
-      <a class="logo" href="#top">Fahad's Portfolio</a>
+    <nav class="container" aria-label="Main" data-i18n-aria-label="nav.label">
+      <a class="logo" href="#top" data-i18n="meta.title">Fahad's Portfolio</a>
       <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#github">GitHub</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#github" data-i18n="nav.github">GitHub</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
-      <button id="theme-toggle" type="button" aria-pressed="false">Dark Mode</button>
+      <div class="nav-actions">
+        <!-- shows the name of the OTHER language, written in that language -->
+        <button id="language-toggle" type="button" lang="ar" aria-label="Switch to Arabic" data-i18n="lang.button" data-i18n-aria-label="lang.label">العربية</button>
+        <button id="theme-toggle" type="button" aria-pressed="false">Dark Mode</button>
+      </div>
     </nav>
   </header>
 
@@ -49,31 +72,32 @@
         <div>
           <p id="greeting">Welcome to my portfolio!</p>
           <p id="visit-message" class="visit-message"></p>
-          <h1>Hello, I'm Fahad Altuwayjiri</h1>
-          <p>I am a university student learning web development.</p>
-          <a class="button" href="#projects">See My Projects</a>
+          <h1 data-i18n="hero.title">Hello, I'm Fahad Altuwayjiri</h1>
+          <p data-i18n="hero.subtitle">I am a university student learning web development.</p>
+          <a class="button" href="#projects" data-i18n="hero.cta">See My Projects</a>
 
           <!-- The visitor's name is saved in localStorage and used in the greeting -->
           <form id="name-form" class="name-form" novalidate>
-            <label for="visitor-name">What should I call you?</label>
+            <label for="visitor-name" data-i18n="name.label">What should I call you?</label>
             <div class="name-row">
-              <input type="text" id="visitor-name" maxlength="20" autocomplete="given-name" placeholder="Your first name">
-              <button type="submit">Save</button>
+              <input type="text" id="visitor-name" maxlength="20" autocomplete="given-name" dir="auto" placeholder="Your first name" data-i18n-placeholder="name.placeholder">
+              <button type="submit" data-i18n="name.save">Save</button>
             </div>
             <p class="error" id="visitor-name-error"></p>
           </form>
-          <button type="button" id="change-name" class="link-button" hidden>Change name</button>
+          <button type="button" id="change-name" class="link-button" hidden data-i18n="name.change">Change name</button>
         </div>
-        <img src="assets/images/profile-placeholder.svg" alt="Profile placeholder" width="280" height="280">
+        <img src="assets/images/profile-placeholder.svg" alt="Profile placeholder" data-i18n-alt="hero.imageAlt" width="280" height="280">
       </div>
     </section>
 
-    <section id="about" class="container section fade-in">
-      <h2>About Me</h2>
-      <p>I am a Computer Science student interested in learning how websites are made. I am currently practicing HTML, CSS, and JavaScript, and I hope to improve my skills by building more projects.</p>
+    <section id="about" class="container section fade-in" tabindex="-1">
+      <h2 data-i18n="about.title">About Me</h2>
+      <p data-i18n="about.text">I am a Computer Science student interested in learning how websites are made. I am currently practicing HTML, CSS, and JavaScript, and I hope to improve my skills by building more projects.</p>
 
-      <h3>My Skills</h3>
-      <ul class="skills">
+      <h3 data-i18n="about.skills">My Skills</h3>
+      <!-- skill names are the same in both languages -->
+      <ul class="skills" dir="ltr">
         <li>Python</li>
         <li>Java</li>
         <li>HTML</li>
@@ -83,120 +107,122 @@
       </ul>
 
       <div class="student-info">
-        <p><strong>Name:</strong> Fahad Altuwayjiri</p>
-        <p><strong>Student ID:</strong> s202370250</p>
-        <p><strong>Major:</strong> Computer Science</p>
+        <p><strong data-i18n="info.nameLabel">Name:</strong> <span data-i18n="info.name">Fahad Altuwayjiri</span></p>
+        <p><strong data-i18n="info.idLabel">Student ID:</strong> s202370250</p>
+        <p><strong data-i18n="info.majorLabel">Major:</strong> <span data-i18n="info.major">Computer Science</span></p>
       </div>
     </section>
 
     <section id="projects" class="projects-section section">
       <div class="container fade-in">
-        <h2>My Projects</h2>
+        <h2 data-i18n="projects.title">My Projects</h2>
 
         <!-- The visitor picks a level; the message and the projects change with it -->
         <fieldset class="level-picker">
-          <legend>What is your experience level?</legend>
-          <label><input type="radio" name="level" value="all" checked> Show everything</label>
-          <label><input type="radio" name="level" value="beginner"> Beginner</label>
-          <label><input type="radio" name="level" value="advanced"> Advanced</label>
+          <legend data-i18n="level.legend">What is your experience level?</legend>
+          <label><input type="radio" name="level" value="all" checked> <span data-i18n="level.all">Show everything</span></label>
+          <label><input type="radio" name="level" value="beginner"> <span data-i18n="level.beginner">Beginner</span></label>
+          <label><input type="radio" name="level" value="advanced"> <span data-i18n="level.advanced">Advanced</span></label>
         </fieldset>
         <p id="level-message" class="level-message" aria-live="polite"></p>
 
         <div class="project-controls">
-          <input type="search" id="project-search" placeholder="Search projects..." aria-label="Search projects">
+          <input type="search" id="project-search" dir="auto" placeholder="Search projects..." aria-label="Search projects" data-i18n-placeholder="search.placeholder" data-i18n-aria-label="search.label">
           <div class="filter-buttons">
-            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
-            <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false">Mobile</button>
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true" data-i18n="filter.all">All</button>
+            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false" data-i18n="filter.web">Web</button>
+            <button type="button" class="filter-btn" data-filter="mobile" aria-pressed="false" data-i18n="filter.mobile">Mobile</button>
           </div>
-          <label class="sort-label" for="project-sort">Sort by</label>
+          <label class="sort-label" for="project-sort" data-i18n="sort.label">Sort by</label>
           <select id="project-sort">
-            <option value="newest">Newest first</option>
-            <option value="oldest">Oldest first</option>
-            <option value="name">Name (A–Z)</option>
+            <option value="newest" data-i18n="sort.newest">Newest first</option>
+            <option value="oldest" data-i18n="sort.oldest">Oldest first</option>
+            <option value="name" data-i18n="sort.name">Name (A–Z)</option>
           </select>
         </div>
         <div class="project-list">
-          <!-- data-date (YYYY-MM) is used for sorting by date -->
+          <!-- data-date (YYYY-MM) is used for sorting, and the visible date
+               is written from it in the current language -->
           <article class="project-card" data-category="web" data-level="advanced" data-date="2026-09">
-            <img src="assets/images/classroom-reservation.webp" alt="Classroom Reservation screens" width="960" height="600" loading="lazy">
-            <h3>Classroom Reservation</h3>
-            <span class="level-badge advanced">Advanced</span>
-            <p class="project-date">September 2026</p>
-            <p>A system that allows students to search for available university classrooms and reserve unused rooms by date and time.</p>
+            <img src="assets/images/classroom-reservation.webp" alt="Classroom Reservation screens" data-i18n-alt="project.classroom.alt" width="960" height="600" loading="lazy">
+            <h3 data-i18n="project.classroom.title">Classroom Reservation</h3>
+            <span class="level-badge advanced" data-i18n="level.advanced">Advanced</span>
+            <p class="project-date"></p>
+            <p data-i18n="project.classroom.text">A system that allows students to search for available university classrooms and reserve unused rooms by date and time.</p>
           </article>
 
           <article class="project-card" data-category="mobile" data-level="advanced" data-date="2025-10">
-            <img src="assets/images/unibus-project.webp" alt="UNIBus app screens" width="960" height="600" loading="lazy">
+            <img src="assets/images/unibus-project.webp" alt="UNIBus app screens" data-i18n-alt="project.unibus.alt" width="960" height="600" loading="lazy">
             <h3>UNIBus</h3>
-            <span class="level-badge advanced">Advanced</span>
-            <p class="project-date">October 2025</p>
-            <p>A university bus tracking system that helps students view bus schedules, reserve trips, and manage their bus requests. The application aims to make campus transportation easier and more organized for university students.</p>
+            <span class="level-badge advanced" data-i18n="level.advanced">Advanced</span>
+            <p class="project-date"></p>
+            <p data-i18n="project.unibus.text">A university bus tracking system that helps students view bus schedules, reserve trips, and manage their bus requests. The application aims to make campus transportation easier and more organized for university students.</p>
           </article>
 
           <article class="project-card" data-category="web" data-level="beginner" data-date="2026-09">
-            <img src="assets/images/portfolio-v1.svg" alt="Sketch of the first portfolio page" width="480" height="300" loading="lazy">
-            <h3>Personal Portfolio v1</h3>
-            <span class="level-badge beginner">Beginner</span>
-            <p class="project-date">September 2026</p>
-            <p>My first website: a responsive one-page portfolio built with only HTML and CSS.</p>
-            <a href="https://github.com/TWFHD/202370250-FahadAltuwayjiri-assignment1" target="_blank" rel="noopener">View on GitHub</a>
+            <img src="assets/images/portfolio-v1.svg" alt="Sketch of the first portfolio page" data-i18n-alt="project.v1.alt" width="480" height="300" loading="lazy">
+            <h3 data-i18n="project.v1.title">Personal Portfolio v1</h3>
+            <span class="level-badge beginner" data-i18n="level.beginner">Beginner</span>
+            <p class="project-date"></p>
+            <p data-i18n="project.v1.text">My first website: a responsive one-page portfolio built with only HTML and CSS.</p>
+            <a href="https://github.com/TWFHD/202370250-FahadAltuwayjiri-assignment1" target="_blank" rel="noopener" data-i18n="project.github">View on GitHub</a>
           </article>
 
           <article class="project-card" data-category="web" data-level="beginner" data-date="2026-10">
-            <img src="assets/images/portfolio-v2.svg" alt="Sketch of the interactive portfolio in dark mode" width="480" height="300" loading="lazy">
-            <h3>Interactive Portfolio v2</h3>
-            <span class="level-badge beginner">Beginner</span>
-            <p class="project-date">October 2026</p>
-            <p>The second version of my portfolio with JavaScript: project filter and search, dark mode, form validation, and the GitHub API.</p>
-            <a href="https://github.com/TWFHD/202370250-FahadAltuwayjiri-assignment2" target="_blank" rel="noopener">View on GitHub</a>
+            <img src="assets/images/portfolio-v2.svg" alt="Sketch of the interactive portfolio in dark mode" data-i18n-alt="project.v2.alt" width="480" height="300" loading="lazy">
+            <h3 data-i18n="project.v2.title">Interactive Portfolio v2</h3>
+            <span class="level-badge beginner" data-i18n="level.beginner">Beginner</span>
+            <p class="project-date"></p>
+            <p data-i18n="project.v2.text">The second version of my portfolio with JavaScript: project filter and search, dark mode, form validation, and the GitHub API.</p>
+            <a href="https://github.com/TWFHD/202370250-FahadAltuwayjiri-assignment2" target="_blank" rel="noopener" data-i18n="project.github">View on GitHub</a>
           </article>
         </div>
-        <p id="no-results" class="empty-state" hidden>
+        <p id="no-results" class="empty-state" hidden data-i18n="projects.empty">
           No projects found. Try another word, category, or level.
         </p>
       </div>
     </section>
 
     <section id="github" class="container section fade-in">
-      <h2>My Latest GitHub Repositories</h2>
-      <p>This list is loaded live from the GitHub API, so it is always up to date.
-        <a href="https://github.com/TWFHD" target="_blank" rel="noopener">See my GitHub profile</a></p>
+      <h2 data-i18n="github.title">My Latest GitHub Repositories</h2>
+      <p><span data-i18n="github.intro">This list is loaded live from the GitHub API, so it is always up to date.</span>
+        <a href="https://github.com/TWFHD" target="_blank" rel="noopener" data-i18n="github.profile">See my GitHub profile</a></p>
       <p id="repo-status" aria-live="polite">Loading repositories...</p>
-      <button type="button" id="repo-retry" hidden>Try again</button>
+      <button type="button" id="repo-retry" hidden data-i18n="repo.retry">Try again</button>
       <ul id="repo-list" class="repo-list"></ul>
     </section>
 
     <section id="contact" class="container section fade-in">
-      <h2>Contact Me</h2>
-      <p>If you would like to contact me, please fill in this form.</p>
+      <h2 data-i18n="contact.title">Contact Me</h2>
+      <p data-i18n="contact.intro">If you would like to contact me, please fill in this form.</p>
 
       <form id="contact-form" novalidate>
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error">
+        <label for="name" data-i18n="contact.name">Name</label>
+        <input type="text" id="name" name="name" autocomplete="name" dir="auto" aria-describedby="name-error">
         <p class="error" id="name-error"></p>
 
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error">
+        <label for="email" data-i18n="contact.email">Email</label>
+        <!-- emails are always written left to right -->
+        <input type="email" id="email" name="email" autocomplete="email" dir="ltr" aria-describedby="email-error">
         <p class="error" id="email-error"></p>
 
-        <label for="message">Message</label>
-        <textarea id="message" name="message" rows="5" maxlength="500" aria-describedby="message-error message-count"></textarea>
+        <label for="message" data-i18n="contact.message">Message</label>
+        <textarea id="message" name="message" rows="5" maxlength="500" dir="auto" aria-describedby="message-error message-count"></textarea>
         <div class="message-info">
           <p class="error" id="message-error"></p>
-          <p id="message-count" class="char-count">0 / 500</p>
+          <p id="message-count" class="char-count" dir="ltr">0 / 500</p>
         </div>
 
-        <button type="submit" id="send-button" disabled>Send</button>
-        <p id="form-hint" class="form-hint" aria-live="polite">Fill in all fields correctly to enable the Send button.</p>
+        <button type="submit" id="send-button" disabled data-i18n="contact.send">Send</button>
+        <p id="form-hint" class="form-hint" aria-live="polite" data-i18n="contact.hint">Fill in all fields correctly to enable the Send button.</p>
         <p id="form-message" aria-live="polite"></p>
       </form>
     </section>
   </main>
 
   <footer>
-    <p>&copy; <span id="year"></span> Fahad Altuwayjiri</p>
-    <p class="timer">You have been on this page for <span id="time-on-site">00:00</span></p>
+    <p>&copy; <span id="year"></span> <span data-i18n="info.name">Fahad Altuwayjiri</span></p>
+    <p class="timer"><span data-i18n="footer.timer">You have been on this page for</span> <span id="time-on-site">00:00</span></p>
   </footer>
 </body>
 </html>

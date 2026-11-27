@@ -4,6 +4,10 @@
  * All colors are CSS variables. Dark mode only changes the variables
  * (see [data-theme="dark"]), so no rule has to be written twice.
  *
+ * Right-to-left (Arabic): the layout uses logical properties such as
+ * border-inline-start and margin-inline instead of left/right, so the
+ * same rules flip automatically when <html dir="rtl">.
+ *
  * Sections: 1. Colors  2. Base  3. Header  4. Hero  5. Sections and About
  *           6. Projects  7. GitHub  8. Forms  9. Footer  10. Animations
  *           11. Responsive
@@ -75,6 +79,19 @@ body {
   color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
   line-height: 1.6;
+  transition: opacity 0.15s;
+}
+
+/* Arabic: a font with clear Arabic letters (system fonts, nothing to download)
+   and a little more line height for the dots and marks above/below letters */
+body:lang(ar) {
+  font-family: "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", Arial, sans-serif;
+  line-height: 1.8;
+}
+
+/* short fade while the language changes (see setLanguage in script.js) */
+body.switching-language {
+  opacity: 0.4;
 }
 
 img {
@@ -129,6 +146,27 @@ button:disabled:hover {
   outline-offset: 2px;
 }
 
+/* hidden until a keyboard user presses Tab, then shown at the top */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  inset-inline-start: 10px;
+  z-index: 10;
+  padding: 8px 14px;
+  border-radius: 5px;
+  background-color: var(--button);
+  color: #ffffff;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+/* sections reached with the skip link do not need a focus ring */
+section:focus {
+  outline: none;
+}
+
 
 /* ===== 3. Header ===== */
 header {
@@ -169,12 +207,26 @@ nav a:hover {
   text-decoration: underline;
 }
 
-#theme-toggle {
+.nav-actions {
+  display: flex;
+  gap: 8px;
+}
+
+#theme-toggle,
+#language-toggle {
   border: 1px solid #ffffff;
   background-color: transparent;
 }
 
-#theme-toggle:hover {
+/* the language button always shows the other language's name,
+   so give it room for both "English" and "العربية" */
+#language-toggle {
+  min-width: 90px;
+  font-weight: bold;
+}
+
+#theme-toggle:hover,
+#language-toggle:hover {
   background-color: rgba(255, 255, 255, 0.2);
 }
 
@@ -224,7 +276,7 @@ nav a:hover {
 }
 
 .link-button {
-  margin-left: 12px;
+  margin-inline-start: 12px;
   padding: 0;
   background-color: transparent;
   color: var(--primary);
@@ -263,7 +315,7 @@ nav a:hover {
 .student-info {
   margin-top: 25px;
   padding: 15px;
-  border-left: 4px solid var(--primary);
+  border-inline-start: 4px solid var(--primary);
   background-color: var(--surface);
 }
 
@@ -309,16 +361,16 @@ nav a:hover {
 .level-message {
   margin: 0 0 20px;
   padding: 10px 14px;
-  border-left: 4px solid var(--primary);
+  border-inline-start: 4px solid var(--primary);
   background-color: var(--card);
 }
 
 .level-message.beginner {
-  border-left-color: var(--beginner);
+  border-inline-start-color: var(--beginner);
 }
 
 .level-message.advanced {
-  border-left-color: var(--advanced);
+  border-inline-start-color: var(--advanced);
 }
 
 /* search, category buttons, and sort */
@@ -440,7 +492,7 @@ nav a:hover {
 
 .repo-list li {
   padding: 12px 15px;
-  border-left: 4px solid var(--primary);
+  border-inline-start: 4px solid var(--primary);
   background-color: var(--surface);
 }
 
@@ -557,6 +609,8 @@ footer p {
 }
 
 #time-on-site {
+  display: inline-block;
+  direction: ltr;   /* "05:30" must not turn into "30:05" on the Arabic page */
   font-family: "Courier New", monospace;
   font-weight: bold;
 }
@@ -630,9 +684,8 @@ footer p {
   }
 
   .name-form {
-    margin-right: auto;
-    margin-left: auto;
-    text-align: left;
+    margin-inline: auto;
+    text-align: start;
   }
 
   .project-list {
