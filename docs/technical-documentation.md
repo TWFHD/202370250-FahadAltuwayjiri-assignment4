@@ -413,6 +413,10 @@ The fade-in animation only hides sections when the `js` class exists on `<html>`
 |---------|--------|:-----------:|:-------------:|:--------------:|:---:|
 | Assignment 3 (local) | Mobile | 100 | 100 | 100 | 100 |
 | Assignment 3 (local) | Desktop | 100 | 100 | 100 | 100 |
+| Assignment 4 (live, first run) | Mobile | 100 | 100 | 100 | 91 |
+| Assignment 4 (live, first run) | Desktop | 100 | 100 | 100 | 91 |
+
+The first run on the live site lost SEO points because the language links in `<head>` (`<link rel="alternate" hreflang="...">`) used relative addresses such as `?lang=ar`; search engines need full URLs there. They now use the full GitHub Pages address, and an `x-default` link was added for visitors whose language is neither English nor Arabic.
 
 ---
 
