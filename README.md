@@ -130,7 +130,7 @@ The site is deployed with **GitHub Pages** from the `main` branch (root folder).
 - The script is deferred; the GitHub results are cached for 10 minutes.
 - The Arabic font comes from the operating system, so there is nothing extra to download.
 
-The live site scores **100 / 100 / 100** in Lighthouse for Performance, Accessibility, and Best Practices on both mobile and desktop. The first SEO score (91) came from relative language links, which are now fixed. Details are in the [technical documentation](docs/technical-documentation.md#8-performance).
+The live site scores **100 / 100 / 100 / 100** in Lighthouse (Performance, Accessibility, Best Practices, SEO) on both mobile and desktop. The first SEO score was 91 because of relative language links; this is fixed. Details are in the [technical documentation](docs/technical-documentation.md#8-performance).
 
 ---
 
