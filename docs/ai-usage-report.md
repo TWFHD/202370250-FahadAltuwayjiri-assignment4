@@ -13,6 +13,7 @@
 3. **The language feature.** Claude designed and wrote the translation system, translated all texts into Arabic, and changed the CSS to logical properties. It tested both languages on desktop and mobile in the browser, found a display bug with repository names in Arabic, and fixed it before the commit.
 4. **Deployment.** I turned on GitHub Pages myself. Claude then opened the live site and checked that every file loads and that there are no errors.
 5. **Documentation.** Claude drafted the README, the technical documentation, and this report, and re-ran the tests that the documentation lists. I reviewed them before approving.
+6. **Slides.** Claude made the presentation slides from the documentation, with screenshots of the site.
 
 ## 2. Usage Log
 
@@ -21,12 +22,14 @@
 | C01 | Claude (Opus 5.5) | 2026-11-27 | Whole assignment: requirements, repository setup, language feature, deployment check, documentation | All files below | Single conversation. I chose to build on Assignment 3, chose the innovation feature, created the GitHub repository, enabled GitHub Pages, and approved the commits. Details per artifact below. |
 | A01 | Claude (Opus 5.5) | 2026-11-27 | Arabic/English language switch with right-to-left layout | `index.html`, `js/script.js`, `css/styles.css` | Tested in the browser: switching both ways, saved language, `?lang=` links, errors changing language while shown, dates, name sorting, GitHub cards, and Arabic at 375px. A bug found in testing (repository names shown in the wrong order in Arabic) was fixed before the commit. Commit `e6410f0`. |
 | A02 | Claude (Opus 5.5) | 2026-11-27 | Documentation drafts | `README.md`, `docs/technical-documentation.md`, `docs/ai-usage-report.md` | Read all three files and checked that they describe what the site really does. The listed tests were re-run in the browser before the documentation was committed. |
+| A03 | Claude (Opus 5.5) | 2026-11-27 | Presentation slides | `presentation/slides.pdf` | Claude took screenshots of the site, wrote the 13 slides as an HTML page, and exported them to PDF. I checked every slide against the site and the documentation. |
 
 All commits that contain AI-assisted code end with `Assisted-by: Claude (Opus 5.5)`.
 
 ### AI use for the presentation
 
-*To be completed when the slides and the demo video are made (state here whether any AI was used for the slides, script, voice-over, or video editing).*
+- **Slides:** made with AI (A03). Claude wrote the slide content and design from my documentation and exported them to `presentation/slides.pdf`.
+- **Script, voice-over, and video editing:** *to be completed when the demo video is recorded.*
 
 ## 3. Benefits and Challenges
 
@@ -69,7 +72,7 @@ All commits that contain AI-assisted code end with `Assisted-by: Claude (Opus 5.
 Submitted on Blackboard as `202370250-FahadAltuwayjiri-assignment4-ai-evidence.zip` (not committed to this repository):
 
 - `conversations/` – the full, unedited C01 conversation
-- `artifacts/` – the AI's output before my edits (A01–A02)
+- `artifacts/` – the AI's output before my edits (A01–A03)
 
 ## 6. Declaration
 
